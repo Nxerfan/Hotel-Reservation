@@ -6,8 +6,6 @@ import "@doranjs/react/styles.css";
 import Footer from "@/components/footer";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
-import { DirectionProvider } from "@/components/ui/direction";
-
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {

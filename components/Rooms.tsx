@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { hotels } from "@/data/hotels";
+import { hotels as hotelData, Hotel } from "@/data/hotels";
 
 const facilityLabels: Record<string, string> = {
   wifi: "وای فای",
@@ -8,9 +8,9 @@ const facilityLabels: Record<string, string> = {
   breakfast: "صبحانه",
 };
 
-function Rooms() {
+function Rooms({ hotels = hotelData }: { hotels?: Hotel[] }) {
   return (
-    <div dir="rtl" className="grid grid-cols-1 gap-4 pt-20 sm:grid-cols-2 xl:grid-cols-3">
+    <div dir="rtl" className="grid grid-cols-1 gap-4  sm:grid-cols-2 xl:grid-cols-3">
       {hotels.map((hotel) => (
         <article
           key={hotel.id}

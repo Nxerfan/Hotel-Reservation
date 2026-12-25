@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Hotel } from "@/data/hotels";
 
 const facilityLabels: Record<string, string> = {
@@ -37,6 +38,12 @@ const HotelCard = ({ hotel }: HotelCardProps) => {
             .map((facility) => facilityLabels[facility] ?? facility)
             .join("، ")}
         </p>
+        <Link
+          href={`/rooms/${hotel.id}`}
+          className="w-fit rounded-lg bg-[#0e1a14] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1f3328] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315c4a]"
+        >
+          مشاهد  ه جزئیات اتاق
+        </Link>
       </div>
     </article>
   );

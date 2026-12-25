@@ -1,13 +1,17 @@
+"use client";
+
 import React, { useState } from "react";
 import { hotels } from "@/data/hotels";
 import Filtters from "./Filtters";
 import HotelCard from "./HotelCard";
 import SearchResult from "./SearchResult";
 
+const maxPrice = Math.max(...hotels.map((hotel) => hotel.price));
+
 const HotelsPage = () => {
   const [priceRange, setPriceRange] = useState<[number, number]>([
     0,
-    5000000,
+    maxPrice,
   ]);
   const [capacities, setCapacities] = useState<number[]>([]);
   const [facilities, setFacilities] = useState<string[]>([]);
@@ -34,6 +38,7 @@ const HotelsPage = () => {
     >
       <Filtters
         priceRange={priceRange}
+        maxPrice={maxPrice}
         onPriceRangeChange={setPriceRange}
         capacities={capacities}
         onCapacitiesChange={setCapacities}

@@ -2,7 +2,9 @@ import React from "react";
 import About from "@/components/About";
 import Rooms from "@/components/Rooms";
 import SearchForm from "@/components/SearchForm";
-const page = () => {
+import { hotels } from "@/data/hotels";
+import Link from "next/link";
+const HomePage = () => {
   return (
     <>
       <div className="relative h-fit">
@@ -22,10 +24,17 @@ const page = () => {
       </div>
       <div className="w-full h-full md:px-12 md:px-72  mt-24">
         <About />
-        <Rooms />
+        <div className="mt-16 mb-5">
+          <Rooms hotels={hotels.slice(0, 6)} />
+        </div>
+        <Link href="/rooms" className="flex justify-center mb-5">
+          <button className=" w-full bg-[#0d1a14] text-white font-bold py-2 px-4 rounded hover:bg-[#1a3025]/90 transition-all duration-500">
+            مشاهده همه اتاق‌ها
+          </button>
+        </Link>
       </div>
     </>
   );
 };
 
-export default page;
+export default HomePage;

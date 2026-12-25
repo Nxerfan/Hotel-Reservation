@@ -1,9 +1,12 @@
+"use client";
+
 import React, { useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 
 type FilttersProps = {
   priceRange: [number, number];
+  maxPrice: number;
   onPriceRangeChange: (range: [number, number]) => void;
   capacities: number[];
   onCapacitiesChange: (capacities: number[]) => void;
@@ -26,6 +29,7 @@ const facilityOptions: { value: string; label: string }[] = [
 
 const Filtters = ({
   priceRange,
+  maxPrice,
   onPriceRangeChange,
   capacities,
   onCapacitiesChange,
@@ -68,7 +72,7 @@ const Filtters = ({
                 }
               }}
               min={0}
-              max={5000000}
+              max={maxPrice}
               step={100000}
               minStepsBetweenValues={1}
               className="w-full"

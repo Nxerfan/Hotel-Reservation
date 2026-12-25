@@ -58,7 +58,7 @@ export default function Header() {
   }, [menuIsOpen]);
 
   return (
-    <header className="w-full h- bg-gray-900 text-white">
+    <header className="w-full h- bg-[#0e1a14] text-white">
       <nav
         dir="rtl"
         aria-label="ناوبری اصلی"
